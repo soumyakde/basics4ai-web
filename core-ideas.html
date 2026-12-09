@@ -14,10 +14,10 @@
   .split { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: start; }
   .split .fig { margin-top: 0; }
   @media (max-width: 760px) { .split { grid-template-columns: 1fr; } .fig.narrow img { max-width: 100%; } }
-  .quote { border-left: 3px solid var(--accent); padding: 2px 0 2px 20px; margin: 22px 0; max-width: 62ch; }
+  .quote { border-left: 3px solid var(--accent); padding: 2px 0 2px 20px; margin: 22px 0; max-width: none; }
   .quote p { font-family: var(--font-serif); font-style: italic; color: var(--ink); margin: 0 0 6px; font-size: 1.05rem; }
   .quote cite { font-style: normal; font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-soft); }
-  .epigraph { max-width: 62ch; margin-top: 26px; }
+  .epigraph { max-width: none; margin-top: 26px; }
   .epigraph p { font-family: var(--font-serif); font-style: italic; color: var(--ink); margin-bottom: 4px; }
   .epigraph cite { font-style: normal; font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-soft); }
   .diagram { margin: 24px 0 8px; border: 1px solid var(--line); background: var(--paper); padding: 12px; }

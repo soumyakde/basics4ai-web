@@ -128,8 +128,8 @@ a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .page-hero .eyebrow { color: var(--green-dark); }
 :root[data-theme="dark"] .page-hero .eyebrow { color: var(--accent); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .page-hero .eyebrow { color: var(--accent); } }
-.page-hero h1 { max-width: 22ch; }
-.page-hero .lede { font-size: 1.15rem; max-width: 40rem; color: var(--ink-soft); }
+.page-hero h1 { max-width: none; }
+.page-hero .lede { font-size: 1.15rem; max-width: none; color: var(--ink-soft); }
 .page-hero .meta-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.4rem; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 700; color: var(--ink); }
 .page-hero .meta-row span { padding: 0.45rem 1rem; border-radius: 999px; border: 0; background: var(--paper-alt); }
 .page-hero .meta-row span:nth-child(5n+1) { background: var(--green-dark); color: var(--on-green); }
