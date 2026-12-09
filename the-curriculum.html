@@ -4,8 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Curriculum — Basics4AI</title>
-<meta name="description" content="The seven-module Basics4AI curriculum architecture: central questions, AI concepts, cognitive functions, and standards alignment.">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<meta name="description" content="The seven Basics4AI modules: central questions, AI concepts, activities, learning objectives, and alignment with AI4K12 and CSTA.">
+<link rel="stylesheet" href="assets/style.css?v=5">
+<style>
+  .fig { margin: 20px 0 8px; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  .fig.narrow img { max-width: 340px; }
+  .fig figcaption { font-size: 0.8rem; color: var(--ink-soft); margin-top: 8px; max-width: 68ch; }
+  .mods { display: grid; gap: 20px; }
+  .mod { background: var(--paper); border: 1px solid var(--line); padding: 22px 26px; box-shadow: var(--shadow); }
+  .mod .tag { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); display: inline-block; margin-bottom: 6px; }
+  .mod h3 { margin-bottom: 6px; }
+  .mod .q { font-family: var(--font-serif); font-style: italic; color: var(--ink); font-size: 1.02rem; margin-bottom: 14px; }
+  .mod dl { display: grid; grid-template-columns: 11rem 1fr; gap: 6px 18px; margin: 0 0 14px; font-size: 0.9rem; }
+  .mod dt { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold); padding-top: 3px; }
+  .mod dd { margin: 0; color: var(--ink-soft); }
+  @media (max-width: 640px) { .mod dl { grid-template-columns: 1fr; } .mod dt { padding-top: 8px; } .fig.narrow img { max-width: 100%; } }
+  .mod details { border-top: 1px solid var(--line); padding-top: 10px; }
+  .mod summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--accent); }
+  .mod details ol { margin: 10px 0 0; padding-left: 22px; color: var(--ink-soft); font-size: 0.9rem; }
+  .mod details li { margin-bottom: 6px; }
+</style>
 </head>
 <body>
 
@@ -26,6 +45,8 @@
       <div class="navgroup current">
         <button>Curriculum ▾</button>
         <div class="dropdown">
+          <a href="built-for-ages-10-14.html">Built for Ages 10 to 14</a>
+          <a href="core-ideas.html">What AI Is, and How It Works</a>
           <a href="curriculum-frameworks.html">Design Frameworks</a>
           <a href="the-curriculum.html">The Curriculum</a>
           <a href="games-activities.html">Games &amp; Activities</a>
@@ -45,6 +66,7 @@
           <a href="pilots-findings.html">Pilots &amp; Findings</a>
         </div>
       </div>
+      <a href="adopting-basics4ai.html">For Schools &amp; Districts</a>
       <a href="partner-pilot.html">Partner Pilot Program</a>
       <a href="about.html">About</a>
     </div>
@@ -53,90 +75,156 @@
 
 <header class="page-hero">
   <div class="container">
-    <span class="eyebrow">Chapter 3, §3.2–3.3 · The Curriculum</span>
-    <h1>Seven modules, one cognitive arc</h1>
-    <p class="lede">Traditional AI education moves technology → algorithm → meaning. Basics4AI inverts it: human reasoning first, then problem context, then AI abstraction.</p>
-    <div class="meta-row"><span>~7.5 contact hours total</span><span>Ages 10-14</span><span>No coding prerequisite</span></div>
+    <span class="eyebrow">Chapter 5 · The Curriculum</span>
+    <h1>Seven modules, one scaffolded arc</h1>
+    <p class="lede">Basics4AI is a seven-module AI literacy curriculum for learners aged 10-14. Learners explore intelligent behavior, problem-solving, planning, language, uncertainty and decision-making through familiar games and activities before they meet any technical implementation.</p>
+    <div class="meta-row"><span>14–23 planned contact hours</span><span>7 modules × 3–5 sessions × 40 min</span><span>Ages 10-14</span><span>No coding prerequisite</span></div>
   </div>
 </header>
 
 <section class="block">
   <div class="container">
     <span class="eyebrow">Six design requirements</span>
-    <h2>Every module answers to a literature gap</h2>
+    <h2>What the literature review asked of the design</h2>
+    <p class="measure">The review of AI education for this age group led to six design requirements. Each one shaped how the modules are built.</p>
     <div class="grid grid-3">
-      <div class="card"><p>Developmentally appropriate — scaffolded for exactly this age group, not adapted down from older curricula.</p></div>
-      <div class="card"><p>Conceptual-first — meaning before mechanics, understanding before implementation.</p></div>
-      <div class="card"><p>Scaffolded progression — concrete experience bridging to abstract AI concepts.</p></div>
-      <div class="card"><p>Ethical integration throughout — not a single add-on unit.</p></div>
-      <div class="card"><p>Accessible &amp; equitable — minimal technology, low-cost materials.</p></div>
-      <div class="card"><p>Assessment beyond coding performance — validated instruments, not task-completion checkboxes.</p></div>
+      <div class="card"><h3>Developmentally appropriate</h3><p>Studies with learners aged 10-14 tend to be short and small, and AI concepts are abstract. Basics4AI addresses this age band directly and scaffolds its progression.</p></div>
+      <div class="card"><h3>Conceptual-first</h3><p>Instruction often centers on technology and programming tools. Basics4AI begins with physical games and activities, and turns to machine counterparts of the same tasks afterwards.</p></div>
+      <div class="card"><h3>Scaffolded progression</h3><p>Human-AI analogies can invite anthropomorphic misconceptions. Explanations are framed as rules, and any analogy used is scaffolded.</p></div>
+      <div class="card"><h3>Ethical integration</h3><p>Ethics appears less often than technical content. Basics4AI treats it as part of its instruction, connected to the technical content of its modules.</p></div>
+      <div class="card"><h3>Accessible and equitable</h3><p>The cost of robotics and unequal access to technology are barriers. The curriculum minimizes dependence on specialized technology.</p></div>
+      <div class="card"><h3>Assessment beyond coding</h3><p>Evidence on how learners understand AI concepts is limited. Basics4AI measures conceptual understanding, engagement and motivation, most with instruments adapted from validated ones.</p></div>
     </div>
   </div>
 </section>
 
 <section class="block alt">
   <div class="container">
-    <span class="eyebrow">Content organization</span>
-    <h2>Five conceptual categories</h2>
-    <p class="measure">Content is organized around cognitive functions central to both human and artificial intelligence, not around specific technologies: <strong>Problem-Solving</strong> (Newell &amp; Simon's General Problem Solver, means-end analysis), <strong>Reasoning &amp; Decision-Making</strong> (rational-agent and task-environment models), <strong>Language &amp; Representation</strong> (Schank's Script Theory), <strong>Constraints &amp; Optimization</strong> (Constraint Satisfaction Problems), and <strong>Uncertainty &amp; Probabilistic Reasoning</strong>.</p>
+    <span class="eyebrow">How the modules are organized</span>
+    <h2>A scaffolded learning journey</h2>
+    <p class="measure">Each module has a central question, the AI concepts it teaches, the cognitive functions learners use, and a pedagogical strategy. Modules 1 to 3 compare how agents solve problems; learning from data begins in Modules 4 and 7. For an overview of the core ideas, see <a href="core-ideas.html">What AI Is, and How It Works</a>.</p>
+    <figure class="fig">
+      <img src="assets/core-ideas/organizing-logic.jpg" alt="Basics4AI curriculum: scaffolded learning journey. A table of the seven modules with their central question, AI concepts, cognitive functions and pedagogical strategy, from Module 1 (What is intelligence?) to Module 7 (How are AI systems built?)." loading="lazy">
+      <figcaption>The seven modules: central question, AI concepts, cognitive functions and pedagogical strategy.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="block">
   <div class="container">
-    <span class="eyebrow">The module architecture</span>
-    <h2>Module by module</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th style="width:40px;">#</th><th>Central Question</th><th>AI Concepts</th><th>Cognitive Function</th><th>Pedagogical Strategy</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>What is intelligence?</td><td>Agents, environments, problem solving</td><td>Observation, comparison</td><td>Games + inquiry</td></tr>
-          <tr><td>2</td><td>How are goals achieved?</td><td>Means-end analysis, planning</td><td>Planning, decomposition</td><td>Construction activity</td></tr>
-          <tr><td>3</td><td>How do AI systems make decisions?</td><td>Algorithms, rules, pattern recognition</td><td>Reasoning, classification</td><td>Game play</td></tr>
-          <tr><td>4</td><td>How does AI process language?</td><td>Inference, ambiguity, bias</td><td>Interpretation</td><td>Reading + discussion</td></tr>
-          <tr><td>5</td><td>How do constraints affect solutions?</td><td>CSP, optimization</td><td>Evaluation</td><td>Sudoku (CSP) + shopping challenge</td></tr>
-          <tr><td>6</td><td>How does AI handle uncertainty?</td><td>Uncertainty, probability</td><td>Prediction</td><td>Games</td></tr>
-          <tr><td>7</td><td>How are AI systems built?</td><td>Training, implementation</td><td>Synthesis</td><td>Capstone</td></tr>
-        </tbody>
-      </table>
+    <span class="eyebrow">Module by module</span>
+    <h2>The seven modules</h2>
+    <p class="fine" style="margin-bottom:20px;">Open &ldquo;Learning objectives&rdquo; on any module to see its five objectives. The activity-level rationale is on the <a href="games-activities.html">Games &amp; Activities</a> page.</p>
+    <div class="mods">
+      <article class="mod" id="module-1">
+        <span class="tag">Module 1</span>
+        <h3>Understanding Natural and Artificial Agents' Problem-Solving Processes</h3>
+        <p class="q">What is intelligence?</p>
+        <dl>
+          <dt>AI concepts</dt><dd>Agents, environments, constraints, problem solving</dd>
+          <dt>Cognitive functions</dt><dd>Observation, comparison</dd>
+          <dt>Activities</dt><dd>Maze problem-solving video analysis, paper and mechanical maze, and the AI-vs-non-AI classification activity</dd>
+          <dt>Pedagogical strategy</dt><dd>Games + inquiry</dd>
+        </dl>
+        <details><summary>Learning objectives</summary><ol><li>Compare how a mouse and a robot solve a maze, and how individual and group agents (ants, people, robots) approach a similar challenge, using the six-stage framework (Sense → Process → Decide → Act → Learn → React).</li><li>Describe an environment as known or unknown, fully or partially observable, static or dynamic, and single- or multi-agent, and name the constraints that limit a solution.</li><li>Translate a maze strategy into ordered instructions (Blockly), using the General Problem Solver’s initial, present and goal states.</li><li>Decide whether a system is AI-enabled (automatic door, vacuum, robotic sixth finger, self-driving car), using the AI-detector flowchart, the six-stage framework, or both, and give a reason.</li><li>Discuss who is responsible when an automated system such as a self-driving car makes a mistake.</li></ol></details>
+        <figure class="fig narrow"><img src="assets/core-ideas/module1-progression.jpg" alt="Module 1 pedagogical progression in seven steps, from observing intelligence to reflecting on responsibility and ethics." loading="lazy"><figcaption>Module 1: pedagogical progression.</figcaption></figure>
+      </article>
+      <article class="mod" id="module-2">
+        <span class="tag">Module 2</span>
+        <h3>Goal-Based Problem Solving</h3>
+        <p class="q">How are goals achieved?</p>
+        <dl>
+          <dt>AI concepts</dt><dd>Means-end analysis (revisited from Module 1), strategic (hierarchical) and tactical planning, task environments, eight-step problem-solving process</dd>
+          <dt>Cognitive functions</dt><dd>Planning, decomposition, abstraction, evaluation</dd>
+          <dt>Activities</dt><dd>Building-blocks model construction and planning activity to reach school</dd>
+          <dt>Pedagogical strategy</dt><dd>Construction activity</dd>
+        </dl>
+        <details><summary>Learning objectives</summary><ol><li>Carry out a goal-based building task using the eight-step problem-solving process (identify, define, explore, learn, plan, decide, act, evaluate) and means-end analysis to reduce the distance between the present state and the goal state.</li><li>Classify the task environment of the building task as known or unknown, fully or partially observable, static or dynamic, single- or multi-agent, and episodic or sequential.</li><li>Break a goal into smaller parts (decomposition) and focus on the details that matter for each part (abstraction).</li><li>Distinguish a strategic (hierarchical) plan from the tactical steps that carry it out, and use both, with a time allocation, to plan an everyday goal such as arriving at school on time.</li><li>Explain, by analogy with building with and without instructions, how supervised and unsupervised learning differ.</li></ol></details>
+        <figure class="fig narrow"><img src="assets/core-ideas/module2-design-logic.jpg" alt="Module 2 design logic in four cards: goal-based problem-solving, task environments, planning, and a supervised versus unsupervised learning analogy." loading="lazy"><figcaption>Module 2: design logic.</figcaption></figure>
+      </article>
+      <article class="mod" id="module-3">
+        <span class="tag">Module 3</span>
+        <h3>Algorithms, Rules, and Rule-Based Problem Solving</h3>
+        <p class="q">How do rules and step-by-step procedures let a machine play a game well?</p>
+        <dl>
+          <dt>AI concepts</dt><dd>Algorithms, rules, pattern recognition</dd>
+          <dt>Cognitive functions</dt><dd>Reasoning, classification</dd>
+          <dt>Activities</dt><dd>Tic-Tac-Toe and Rubik's Cube</dd>
+          <dt>Pedagogical strategy</dt><dd>Game play</dd>
+        </dl>
+        <details><summary>Learning objectives</summary><ol><li>Identify the eight winning patterns in Tic-Tac-Toe and explain how recognizing patterns helps a player or a program choose a move.</li><li>Apply expert rules (Fork, Block, Win) to choose moves, and record the rule used for each move.</li><li>Explain why a computer opponent that never loses is following fixed rules rather than learning, and discuss whether it is fair for it to always win.</li><li>Interpret a game tree and describe how depth-first search and MiniMax (terminal values, backward reasoning) let a program choose a move in a zero-sum game.</li><li>Follow an ordered set of steps (a Rubik’s Cube algorithm) and show that changing the order of the steps changes the result.</li></ol></details>
+      </article>
+      <article class="mod" id="module-4">
+        <span class="tag">Module 4</span>
+        <h3>Natural Language, Inference, and Bias</h3>
+        <p class="q">How does AI process language?</p>
+        <dl>
+          <dt>AI concepts</dt><dd>Inference; ambiguity; sources of bias and hallucinations</dd>
+          <dt>Cognitive functions</dt><dd>Interpretation</dd>
+          <dt>Activities</dt><dd>Inferencing, anaphoric pronouns, text command automation, and image generation bias</dd>
+          <dt>Pedagogical strategy</dt><dd>ELA Activities + discussion</dd>
+        </dl>
+        <details><summary>Learning objectives</summary><ol><li>Draw evidence-based inferences from a passage, using the idea of scripts, and compare their reasoning with the responses of large language models.</li><li>Explain why an AI model can produce hallucinations as a consequence of predictive inference, and check AI output against evidence.</li><li>Train and test a text classifier with labeled examples (supervised learning) and interpret its predictions and confidence levels.</li><li>Resolve an ambiguous pronoun (Winograd schema) using real-world knowledge and explain why matching words alone cannot do this.</li><li>Detect bias in AI output (image generation; occupation and pronoun tests such as WinoBias), describe its linguistic, cognitive and societal sources, and discuss who is responsible for making AI output fair and what use of AI-generated media is acceptable.</li></ol></details>
+        <figure class="fig narrow"><img src="assets/core-ideas/module4-design-logic.jpg" alt="Module 4 design logic in four quadrants: script-based inferencing, model confidence and hallucinations, ambiguity resolution, and bias identification." loading="lazy"><figcaption>Module 4: design logic, language understanding, inferencing and bias.</figcaption></figure>
+      </article>
+      <article class="mod" id="module-5">
+        <span class="tag">Module 5</span>
+        <h3>Constraint Satisfaction and Optimization</h3>
+        <p class="q">How do constraints affect solutions?</p>
+        <dl>
+          <dt>AI concepts</dt><dd>CSP, optimization</dd>
+          <dt>Cognitive functions</dt><dd>Evaluation</dd>
+          <dt>Activities</dt><dd>Sudoku and online shopping</dd>
+          <dt>Pedagogical strategy</dt><dd>Sudoku (CSP) + shopping challenge</dd>
+        </dl>
+        <details><summary>Learning objectives</summary><ol><li>Identify the constraints in a problem (the rules of Sudoku; the requirements and budget of a shopping list) and explain how they limit the choices.</li><li>Use constraint reasoning, including the row, column and box totals, to work out what remains possible for an empty Sudoku cell.</li><li>Compare how a person and a rule-following robot solve Sudoku, and decide, using the Module 1 test, whether the robot is AI-enabled.</li><li>Compare alternatives within a budget (multi-store prices and savings) and choose a satisfactory solution that meets every requirement, explaining what was given up.</li><li>Explain how store recommendations can steer choices (bias) and how an unavailable product can change a plan.</li></ol></details>
+      </article>
+      <article class="mod" id="module-6">
+        <span class="tag">Module 6</span>
+        <h3>Uncertainty and Probabilistic Reasoning</h3>
+        <p class="q">How does AI handle uncertainty?</p>
+        <dl>
+          <dt>AI concepts</dt><dd>Quantifying uncertainty (probability)</dd>
+          <dt>Cognitive functions</dt><dd>Prediction</dd>
+          <dt>Activities</dt><dd>Draw of colored balls, roll of dice, and weather forecasting</dd>
+          <dt>Pedagogical strategy</dt><dd>Games</dd>
+        </dl>
+        <details><summary>Learning objectives</summary><ol><li>Classify an environment as deterministic or stochastic, and identify what makes an outcome uncertain (for example, an opaque bag, a dice roll, an out-of-stock item).</li><li>Predict the outcome of a colored-ball draw, with and without replacement, and explain why the probabilities stay the same or change.</li><li>Calculate the probability of simple events, including dice outcomes, as a fraction or percentage, and explain why a known probability cannot predict a single outcome.</li><li>Compare observed frequencies from a tally sheet with theoretical probability and explain that probability describes long-run tendencies.</li><li>Interpret a probabilistic statement such as “30% chance of rain”, explain why it is not a guarantee, and discuss how uncertainty affects AI decisions such as those of a self-driving car.</li></ol></details>
+      </article>
+      <article class="mod" id="module-7">
+        <span class="tag">Module 7</span>
+        <h3>Rock, Paper, Scissors – From Understanding AI to Building AI</h3>
+        <p class="q">How are AI systems built?</p>
+        <dl>
+          <dt>AI concepts</dt><dd>AI Implementation - Training to Coding a Game</dd>
+          <dt>Cognitive functions</dt><dd>Synthesis</dd>
+          <dt>Activities</dt><dd>Supervised learning, IBM Watson model training, guided programming of R-P-S game in Scratch™</dd>
+          <dt>Pedagogical strategy</dt><dd>Capstone</dd>
+        </dl>
+        <details><summary>Learning objectives</summary><ol><li>Use the eight-step problem-solving process to plan a machine-learning project and decide whether a system is AI-enabled.</li><li>Collect and label about ten images for each of three gestures (Rock, Paper, Scissors) and train an image-classification model (supervised learning).</li><li>Explain how the variety of the training images, including images contributed by classmates, affects the model’s performance.</li><li>Test the trained model, interpret its predictions and confidence levels, and explain why some predictions are wrong.</li><li>Program a Scratch game that uses the model’s predictions to decide and act and suggest how the system could be improved.</li></ol></details>
+        <figure class="fig narrow"><img src="assets/core-ideas/module7-rps-pipeline.jpg" alt="Rock-Paper-Scissors machine learning pipeline in eight steps: plan; collect and label; train; test with the confidence record; AI or not; swap classmates' pictures; Scratch game; reflect." loading="lazy"><figcaption>Module 7: the Rock-Paper-Scissors machine learning pipeline.</figcaption></figure>
+      </article>
     </div>
-    <p class="fine" style="margin-top:16px;">Full activity-level rationale for every game and activity in each module is on the <a href="games-activities.html">Games &amp; Activities</a> page.</p>
   </div>
 </section>
 
 <section class="block alt">
-  <div class="container">
-    <span class="eyebrow">Module summaries</span>
-    <div class="grid grid-2">
-      <div class="card"><span class="tag">Module 1</span><h3>Understanding Natural &amp; Artificial Agents</h3><p>Paired mouse-vs-robot maze videos let learners compare biological and rule-based intelligence before either is named — closing with an AI-vs-non-AI classification exercise and the curriculum's first ethics seed.</p></div>
-      <div class="card"><span class="tag">Module 2</span><h3>Goal-Based Problem Solving</h3><p>A single, reused building-block task carries learners through means-end analysis, decomposition, and a hands-on supervised-vs-unsupervised learning contrast.</p></div>
-      <div class="card"><span class="tag">Module 3</span><h3>Algorithms, Rules &amp; Adaptive Problem-Solving</h3><p>Tic-Tac-Toe and the Rubik's Cube make algorithmic reasoning, Minimax, and depth-first search observable and strategic, not abstract.</p></div>
-      <div class="card"><span class="tag">Module 4</span><h3>Natural Language, Inference &amp; Bias</h3><p>Grounded in familiar ELA skills — inference, evidence, pronoun resolution — learners compare their own reasoning against LLM output and test for bias directly.</p></div>
-      <div class="card"><span class="tag">Module 5</span><h3>Constraint Satisfaction &amp; Optimization</h3><p>Sudoku, the canonical age-appropriate Constraint Satisfaction Problem, pairs with a simulated shopping task to transfer reasoning into an authentic, ill-structured decision.</p></div>
-      <div class="card"><span class="tag">Module 6</span><h3>Uncertainty &amp; Probabilistic Reasoning</h3><p>From transparent-bag ball draws to weather forecasting, learners build toward interpreting real AI predictions under genuine uncertainty.</p></div>
-      <div class="card"><span class="tag">Module 7</span><h3>Capstone — From Understanding AI to Building AI</h3><p>Learners collect data, train an image classifier, and build a Rock-Paper-Scissors AI in Scratch — synthesizing agents, planning, algorithms, bias, constraints, and uncertainty into one artifact.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="block">
   <div class="container">
     <span class="eyebrow">Standards alignment</span>
     <h2>AI4K12 Five Big Ideas &amp; CSTA</h2>
-    <p class="measure">Basics4AI is explicitly cross-walked against the AI4K12 Initiative's Five Big Ideas (Perception; Representation &amp; Reasoning; Learning; Natural Interaction; Societal Impact) and CSTA's K-12 Computer Science Standards. Module 7, the capstone, is the only module that substantively touches all five Big Ideas at once — see the <a href="sdl-handbook.html">Self-Directed Learning</a> page for the full, activity-level alignment audit (which corrects several tags in this table).</p>
+    <p class="measure">The table shows how each module aligns with the AI4K12 Five Big Ideas (Touretzky et al., 2023) and with CSTA&rsquo;s K-12 Computer Science Standards learning priorities. The Big Ideas are numbered 1 Perception, 2 Representation &amp; Reasoning, 3 Learning, 4 Natural Interaction and 5 Societal Impact.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Module</th><th>Primary AI4K12 Big Idea(s)</th></tr></thead>
+        <thead><tr><th>Module</th><th>AI4K12 Big Ideas</th><th>CSTA learning priorities</th></tr></thead>
         <tbody>
-          <tr><td>1 — Natural &amp; Artificial Agents</td><td>Perception; Representation &amp; Reasoning</td></tr>
-          <tr><td>2 — Goal-Based Problem Solving</td><td>Representation &amp; Reasoning</td></tr>
-          <tr><td>3 — Algorithms, Rules &amp; Adaptive Problem Solving</td><td>Representation &amp; Reasoning; Learning</td></tr>
-          <tr><td>4 — Natural Language, Inference &amp; Bias</td><td>Natural Interaction; Societal Impact</td></tr>
-          <tr><td>5 — Constraint Satisfaction &amp; Optimization</td><td>Representation &amp; Reasoning</td></tr>
-          <tr><td>6 — Uncertainty &amp; Probabilistic Reasoning</td><td>Representation &amp; Reasoning; Learning</td></tr>
-          <tr><td>7 — Capstone</td><td>All five Big Ideas</td></tr>
-        </tbody>
+          <tr><td>1. Understanding Natural and Artificial Agents' Problem-Solving Processes</td><td>Big Ideas 2, 3 &amp; 5: Representation &amp; Reasoning, Learning, and Societal Impact</td><td>Humans &amp; AI</td></tr>
+          <tr><td>2. Goal-Based Problem Solving</td><td>Big Ideas 2 &amp; 3: Representation &amp; Reasoning and Learning</td><td>Humans &amp; AI; Representation &amp; Reasoning</td></tr>
+          <tr><td>3. Algorithms, Rules, and Rule-Based Problem Solving</td><td>Big Ideas 2 &amp; 3: Representation &amp; Reasoning and Learning</td><td>Representation &amp; Reasoning</td></tr>
+          <tr><td>4. Natural Language, Inference, and Bias</td><td>Big Ideas 2, 3, 4 &amp; 5: Representation &amp; Reasoning, Learning, Natural Interaction, and Societal Impact</td><td>Ethical AI system design &amp; programming; Societal impacts of AI; Machine learning</td></tr>
+          <tr><td>5. Constraint Satisfaction and Optimization</td><td>Big Ideas 2 &amp; 5: Representation &amp; Reasoning and Societal Impact</td><td>Representation &amp; Reasoning</td></tr>
+          <tr><td>6. Uncertainty and Probabilistic Reasoning</td><td>Big Idea 2: Representation &amp; Reasoning</td><td>Representation &amp; Reasoning; Machine Learning</td></tr>
+          <tr><td>7. Rock, Paper, Scissors – From Understanding AI to Building AI</td><td>All Five Big Ideas</td><td>Machine Learning; Representation &amp; Reasoning; Humans &amp; AI</td></tr>
+          </tbody>
       </table>
     </div>
   </div>

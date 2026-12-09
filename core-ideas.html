@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What AI Is, and How It Works — Basics4AI</title>
+<meta name="description" content="The core ideas Basics4AI teaches: natural and artificial intelligence, natural and artificial agents, how to tell whether something is AI-enabled, learning from data, and why AI output needs checking.">
+<link rel="stylesheet" href="assets/style.css?v=5">
+<style>
+  .fig { margin: 24px 0 8px; }
+  .fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  .fig.narrow img { max-width: 360px; }
+  .fig figcaption { font-size: 0.8rem; color: var(--ink-soft); margin-top: 8px; max-width: 68ch; }
+  .split { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: start; }
+  .split .fig { margin-top: 0; }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } .fig.narrow img { max-width: 100%; } }
+  .quote { border-left: 3px solid var(--accent); padding: 2px 0 2px 20px; margin: 22px 0; max-width: 62ch; }
+  .quote p { font-family: var(--font-serif); font-style: italic; color: var(--ink); margin: 0 0 6px; font-size: 1.05rem; }
+  .quote cite { font-style: normal; font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-soft); }
+  .epigraph { max-width: 62ch; margin-top: 26px; }
+  .epigraph p { font-family: var(--font-serif); font-style: italic; color: var(--ink); margin-bottom: 4px; }
+  .epigraph cite { font-style: normal; font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-soft); }
+  .diagram { margin: 24px 0 8px; border: 1px solid var(--line); background: var(--paper); padding: 12px; }
+  .diagram svg { display: block; width: 100%; height: auto; }
+  .diagram text { font-family: var(--font-sans); fill: var(--ink); }
+  .diagram .th { font-size: 14px; font-weight: 600; }
+  .diagram .ts { font-size: 12px; fill: var(--ink-soft); }
+  .diagram .ag { fill: var(--slate-tint); stroke: var(--slate); stroke-width: 0.8; }
+  .diagram .ai { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 0.8; }
+  .diagram .gr { fill: var(--paper-alt); stroke: var(--ink-soft); stroke-width: 0.8; }
+  .diagram .grp-ag { fill: none; stroke: var(--slate); stroke-width: 0.8; stroke-dasharray: 4 3; }
+  .diagram .grp-ai { fill: none; stroke: var(--accent); stroke-width: 0.8; stroke-dasharray: 4 3; }
+  .diagram .arrow { stroke: var(--ink-soft); stroke-width: 1.3; fill: none; }
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+  @media (max-width: 880px) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
+  .cols .card p { font-size: 0.88rem; }
+  .golink { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 760px) { .golink { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;"><img src="assets/basics4ai-mark.png" alt="" class="mark-icon">Basics4AI</a></div>
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+    <div class="navlinks">
+      <div class="navgroup">
+        <button>Research ▾</button>
+        <div class="dropdown">
+          <a href="research-background.html">Research Background</a>
+          <a href="literature-review.html">Literature Review</a>
+          <a href="research-methodology.html">Research Methodology</a>
+          <a href="assessment-instruments.html">Assessment &amp; Survey Instruments</a>
+        </div>
+      </div>
+      <div class="navgroup current">
+        <button>Curriculum ▾</button>
+        <div class="dropdown">
+          <a href="built-for-ages-10-14.html">Built for Ages 10 to 14</a>
+          <a href="core-ideas.html">What AI Is, and How It Works</a>
+          <a href="curriculum-frameworks.html">Design Frameworks</a>
+          <a href="the-curriculum.html">The Curriculum</a>
+          <a href="games-activities.html">Games &amp; Activities</a>
+        </div>
+      </div>
+      <div class="navgroup">
+        <button>Facilitators ▾</button>
+        <div class="dropdown">
+          <a href="sdl-handbook.html">Self-Directed Learning</a>
+          <a href="pd-handbook.html">Professional Development</a>
+        </div>
+      </div>
+      <div class="navgroup">
+        <button>Pilots ▾</button>
+        <div class="dropdown">
+          <a href="pre-pilot-studies.html">Pre-Pilot Studies</a>
+          <a href="pilots-findings.html">Pilots &amp; Findings</a>
+        </div>
+      </div>
+      <a href="adopting-basics4ai.html">For Schools &amp; Districts</a>
+      <a href="partner-pilot.html">Partner Pilot Program</a>
+      <a href="about.html">About</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Curriculum · Core ideas</span>
+    <h1>What AI is, and how it works</h1>
+    <p class="lede">Basics4AI teaches the difference between natural and artificial intelligence, between natural and artificial agents, and between machines that follow fixed rules and machines that learn from data. This page walks through those ideas in the order learners meet them.</p>
+    <blockquote class="epigraph">
+      <p>&ldquo;When we interact with computers and other machines, we often use language ordinarily used for talking about people.&rdquo;</p>
+      <cite>McCarthy (1983, p. 2)</cite>
+    </blockquote>
+    <div class="meta-row"><span>Ages 10–14</span><span>Seven modules</span><span>No coding prerequisite</span></div>
+  </div>
+</header>
+
+<section class="block">
+  <div class="container">
+    <span class="eyebrow">1 · Start with intelligence</span>
+    <h2>Natural intelligence and artificial intelligence</h2>
+    <p class="measure">Module 1 opens with a plain question: <em>What is intelligence?</em> Learners look at living things that solve problems, such as a mouse in a maze and an ant colony, and at machines built by people to solve similar problems. They compare how each one goes about it before anyone decides which of them is &ldquo;intelligent.&rdquo;</p>
+    <p class="measure">Words like &ldquo;smart,&rdquo; &ldquo;thinks&rdquo; and &ldquo;knows&rdquo; are easy to use about machines. The curriculum keeps asking what those words actually mean when a machine is the subject.</p>
+    <div class="quote">
+      <p>&ldquo;The camp made it easier to understand how AI works &mdash; it&rsquo;s not just some magical thing.&rdquo;</p>
+      <cite>Student, age 12</cite>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="container">
+    <span class="eyebrow">2 · Natural and artificial agents</span>
+    <h2>Every agent senses, processes, decides and acts</h2>
+    <div class="split">
+      <div>
+        <p class="measure">An <strong>agent</strong> is anything that takes in information about its surroundings and acts on it. A mouse is a <strong>natural agent</strong>. A robot is an <strong>artificial agent</strong>. Both sense what is around them, process what they sense, decide what to do and act.</p>
+        <p class="measure">Module 1 builds this up in seven steps: observing intelligence, comparing natural and artificial agents, solving paper and mechanical mazes, thinking about changing environments, turning a maze strategy into an algorithm in Blockly, telling AI apart from automation, and reflecting on responsibility and ethics. Modules 1 to 3 keep comparing how different agents solve problems.</p>
+      </div>
+      <figure class="fig narrow">
+        <img src="assets/core-ideas/module1-progression.jpg" alt="Module 1 pedagogical progression in seven steps, from observing intelligence in a mouse, robot and ant, through comparing natural and artificial agents, paper-maze problem solving with a constraints discussion, changing environments with environment descriptors, translating to algorithms in Blockly with the General Problem Solver and means-end analysis, differentiating AI from automation, to reflecting on responsibility and ethics." loading="lazy">
+        <figcaption>Module 1: pedagogical progression.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <span class="eyebrow">3 · The test for AI</span>
+    <h2>Two more questions: does it learn, and does it react to what it learned?</h2>
+    <p class="measure">Being an agent is not enough to count as AI. Basics4AI uses a <strong>working definition</strong>: a system is <strong>AI-enabled</strong> if it learns from data or experience and adapts. A machine that only follows fixed rules is an artificial agent, but it is not AI-enabled, because its behavior changes only when a person changes its algorithm.</p>
+    <p class="measure">Learners apply the test in two ways, alone or together: an AI-detector flowchart, and a six-stage check that adds <em>Learn</em> and <em>React</em> to the four stages every agent has.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 680 290" role="img" aria-labelledby="t1 d1">
+        <title id="t1">The test for AI: six stages</title>
+        <desc id="d1">Every agent senses, processes, decides and acts. An AI-enabled agent also learns and reacts. A system that does not learn from data or experience and adapt is an artificial agent but not AI-enabled.</desc>
+        <defs><marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <rect class="grp-ag" x="24" y="36" width="400" height="88" rx="8"/>
+        <text class="ts" x="34" y="54">Every agent, natural or artificial</text>
+        <rect class="grp-ai" x="440" y="36" width="200" height="88" rx="8"/>
+        <text class="ts" x="450" y="54">AI-enabled agents only</text>
+        <rect class="ag" x="34" y="68" width="80" height="44" rx="6"/><text class="th" x="74" y="90" text-anchor="middle" dominant-baseline="central">Sense</text>
+        <rect class="ag" x="134" y="68" width="80" height="44" rx="6"/><text class="th" x="174" y="90" text-anchor="middle" dominant-baseline="central">Process</text>
+        <rect class="ag" x="234" y="68" width="80" height="44" rx="6"/><text class="th" x="274" y="90" text-anchor="middle" dominant-baseline="central">Decide</text>
+        <rect class="ag" x="334" y="68" width="80" height="44" rx="6"/><text class="th" x="374" y="90" text-anchor="middle" dominant-baseline="central">Act</text>
+        <rect class="ai" x="450" y="68" width="80" height="44" rx="6"/><text class="th" x="490" y="90" text-anchor="middle" dominant-baseline="central">Learn</text>
+        <rect class="ai" x="550" y="68" width="80" height="44" rx="6"/><text class="th" x="590" y="90" text-anchor="middle" dominant-baseline="central">React</text>
+        <line class="arrow" x1="114" y1="90" x2="132" y2="90" marker-end="url(#arr1)"/>
+        <line class="arrow" x1="214" y1="90" x2="232" y2="90" marker-end="url(#arr1)"/>
+        <line class="arrow" x1="314" y1="90" x2="332" y2="90" marker-end="url(#arr1)"/>
+        <line class="arrow" x1="414" y1="90" x2="448" y2="90" marker-end="url(#arr1)"/>
+        <line class="arrow" x1="530" y1="90" x2="548" y2="90" marker-end="url(#arr1)"/>
+        <rect class="gr" x="24" y="148" width="616" height="40" rx="8"/>
+        <text class="th" x="332" y="168" text-anchor="middle" dominant-baseline="central">Does it learn from data or experience, and adapt?</text>
+        <line class="arrow" x1="174" y1="188" x2="174" y2="214" marker-end="url(#arr1)"/>
+        <line class="arrow" x1="490" y1="188" x2="490" y2="214" marker-end="url(#arr1)"/>
+        <text class="ts" x="184" y="204">No</text>
+        <text class="ts" x="500" y="204">Yes</text>
+        <rect class="gr" x="24" y="218" width="300" height="48" rx="8"/>
+        <text class="th" x="174" y="236" text-anchor="middle" dominant-baseline="central">Artificial agent</text>
+        <text class="ts" x="174" y="254" text-anchor="middle" dominant-baseline="central">follows fixed rules, not AI-enabled</text>
+        <rect class="ai" x="340" y="218" width="300" height="48" rx="8"/>
+        <text class="th" x="490" y="236" text-anchor="middle" dominant-baseline="central">AI-enabled</text>
+        <text class="ts" x="490" y="254" text-anchor="middle" dominant-baseline="central">the curriculum&rsquo;s working definition</text>
+      </svg>
+    </div>
+
+    <p class="measure" style="margin-top:20px;">In Module 1 learners use the test on an automatic door, a vacuum robot, a robotic sixth finger and a self-driving car, and give a reason for each answer.</p>
+    <div class="quote">
+      <p>&ldquo;Some things are not AI&hellip; if they don&rsquo;t learn new stuff and just repeat the process over and over again, that means they&rsquo;re not AI.&rdquo;</p>
+      <cite>Student, age 11</cite>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="container">
+    <span class="eyebrow">4 · Smart-looking, but rule-based</span>
+    <h2>Solving a problem well is not the same as learning</h2>
+    <p class="measure">Modules 1 to 3 give learners machines that solve problems very well by following fixed rules. Looking intelligent is not the same as learning.</p>
+    <div class="cols">
+      <div class="card"><h3>Maze robot</h3><p>Follows a wall-following rule. It changes only when a person updates the rule.</p></div>
+      <div class="card"><h3>Tic-Tac-Toe</h3><p>Learners play a computer opponent of escalating skill, including one that never loses, and discuss whether that is fair. It works by game-tree search and Minimax.</p></div>
+      <div class="card"><h3>Sudoku robot</h3><p>In Module 5 a robot applies fixed rules to solve Sudoku, and learners compare how a person and the robot solve it.</p></div>
+      <div class="card"><h3>Rubik&rsquo;s Cube</h3><p>Shows an algorithm as an ordered procedure: change the order and the result changes.</p></div>
+    </div>
+    <p class="measure" style="margin-top:20px;">Each of these is an artificial agent, and none of them is AI-enabled by the working definition.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <span class="eyebrow">5 · Learning from examples</span>
+    <h2>Where learning from data begins</h2>
+    <p class="measure">Module 2 includes a building activity in two versions: once with labeled reference images, once without. It mirrors the contrast between supervised and unsupervised learning, but it is only <strong>an analogy</strong>. It is not machine learning.</p>
+    <p class="measure">Learning from data starts in earnest in Module 4 and Module 7. In Module 4, learners train a text classifier on smart-home commands (for example, &ldquo;I am feeling chilly&rdquo; should map to turning the fan off) and read its predictions and its confidence. In Module 7 they collect about ten photos for each of Rock, Paper and Scissors, train a model, add classmates&rsquo; photos, test it on a gesture it never saw, then improve it and discuss whose gestures it might fail for.</p>
+    <figure class="fig narrow">
+      <img src="assets/core-ideas/module7-rps-pipeline.jpg" alt="Rock-Paper-Scissors machine learning pipeline in eight steps: plan; collect and label; train; test with the confidence record; AI or not; swap classmates' pictures; Scratch game; reflect." loading="lazy">
+      <figcaption>Module 7: the Rock-Paper-Scissors machine learning pipeline.</figcaption>
+    </figure>
+    <div class="quote">
+      <p>&ldquo;The more pictures we gave it, the easier it gets to guess rock, paper, or scissors.&rdquo;</p>
+      <cite>Student, Basics4AI participant</cite>
+    </div>
+    <p class="measure">Module 7 is built on learning by building (Papert), concrete and embodied experience (Piaget and Vygotsky), experiencing AI as a process, and revisiting earlier concepts with support that is gradually withdrawn.</p>
+    <figure class="fig narrow">
+      <img src="assets/core-ideas/module7-rationale.jpg" alt="Overall pedagogical rationale of Module 7 in four stacked blocks: learning by building (constructionism), experiencing AI as a process, concrete embodied experience, and revisiting earlier concepts through scaffolded progression." loading="lazy">
+      <figcaption>Module 7: overall pedagogical rationale.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="container">
+    <span class="eyebrow">6 · When AI gets it wrong</span>
+    <h2>Hallucinations and bias</h2>
+    <p class="measure">Module 4 treats AI output as something to evaluate, not something to trust by default. Learners draw an evidence-based inference from a passage, then compare their reasoning with answers from Claude, Gemini and ChatGPT.</p>
+    <p class="measure">The hallucination activity comes after the classifier activity on purpose. Once learners have seen a model give a prediction with a level of confidence, a hallucination reads as a consequence of predictive inference, not as a random failure.</p>
+    <p class="measure">Learners then meet three sources of bias: <strong>linguistic</strong>, <strong>cognitive</strong> and <strong>societal</strong>. They use a pronoun activity (Winograd), AI image-generation tests and WinoBias, and they discuss the difference between image filters and deepfakes and who is responsible when AI fails.</p>
+    <div class="quote">
+      <p>&ldquo;When I search using Gemini, I often see only tall, strong white people in the military, even though the real military is more diverse.&rdquo;</p>
+      <cite>Student, Basics4AI participant</cite>
+    </div>
+    <figure class="fig">
+      <img src="assets/core-ideas/module4-design-logic.jpg" alt="Module 4 design logic in four quadrants: script-based inferencing (Schank and Abelson's script theory, evidence-based inferencing versus contemporary LLMs), model confidence and hallucinations (predictive inference, IBM Watson text classifier, accumulating training data and confidence levels), ambiguity resolution (Winograd schema, commonsense reasoning), and bias identification (image-generation bias, image filters versus deepfakes)." loading="lazy">
+      <figcaption>Module 4: design logic, language understanding, inferencing and bias.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <span class="eyebrow">7 · Reading probabilities</span>
+    <h2>Interpreting what a model tells you</h2>
+    <p class="measure">Module 6 builds from ball draws and dice to interpreting statements such as &ldquo;30% chance of rain.&rdquo; The aim is for learners to read probabilistic output sensibly: a prediction with a level of confidence is a statement about how likely something is, not a promise.</p>
+    <p class="measure">That is the same skill learners use when they read a classifier&rsquo;s confidence in Modules 4 and 7.</p>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="container">
+    <span class="eyebrow">8 · Across the seven modules</span>
+    <h2>Where each idea sits in the curriculum</h2>
+    <p class="measure">Modules 1 to 3 compare how agents solve problems, and Module 3 shows a rule-based machine. Modules 4 and 7 bring in learning from data. Module 5 adds constraints and optimization, and Module 6 adds uncertainty and probability.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 680 170" role="img" aria-labelledby="t2 d2">
+        <title id="t2">The ideas across the seven modules</title>
+        <desc id="d2">Modules 1 to 3 compare how agents solve problems. Modules 4 and 7 introduce learning from data. Modules 5 and 6 add constraints and optimization, and interpreting probabilities.</desc>
+        <rect class="ag" x="36" y="24" width="82" height="68" rx="6"/><text class="th" x="77" y="42" text-anchor="middle" dominant-baseline="central">Module 1</text><text class="ts" x="77" y="62" text-anchor="middle" dominant-baseline="central">Agents,</text><text class="ts" x="77" y="77" text-anchor="middle" dominant-baseline="central">environments</text>
+        <rect class="ag" x="123" y="24" width="82" height="68" rx="6"/><text class="th" x="164" y="42" text-anchor="middle" dominant-baseline="central">Module 2</text><text class="ts" x="164" y="62" text-anchor="middle" dominant-baseline="central">Goals,</text><text class="ts" x="164" y="77" text-anchor="middle" dominant-baseline="central">planning</text>
+        <rect class="ag" x="210" y="24" width="82" height="68" rx="6"/><text class="th" x="251" y="42" text-anchor="middle" dominant-baseline="central">Module 3</text><text class="ts" x="251" y="62" text-anchor="middle" dominant-baseline="central">Rules and</text><text class="ts" x="251" y="77" text-anchor="middle" dominant-baseline="central">algorithms</text>
+        <rect class="ai" x="297" y="24" width="82" height="68" rx="6"/><text class="th" x="338" y="42" text-anchor="middle" dominant-baseline="central">Module 4</text><text class="ts" x="338" y="62" text-anchor="middle" dominant-baseline="central">Language,</text><text class="ts" x="338" y="77" text-anchor="middle" dominant-baseline="central">bias</text>
+        <rect class="gr" x="384" y="24" width="82" height="68" rx="6"/><text class="th" x="425" y="42" text-anchor="middle" dominant-baseline="central">Module 5</text><text class="ts" x="425" y="62" text-anchor="middle" dominant-baseline="central">Constraints,</text><text class="ts" x="425" y="77" text-anchor="middle" dominant-baseline="central">optimizing</text>
+        <rect class="gr" x="471" y="24" width="82" height="68" rx="6"/><text class="th" x="512" y="42" text-anchor="middle" dominant-baseline="central">Module 6</text><text class="ts" x="512" y="62" text-anchor="middle" dominant-baseline="central">Uncertainty,</text><text class="ts" x="512" y="77" text-anchor="middle" dominant-baseline="central">probability</text>
+        <rect class="ai" x="558" y="24" width="82" height="68" rx="6"/><text class="th" x="599" y="42" text-anchor="middle" dominant-baseline="central">Module 7</text><text class="ts" x="599" y="62" text-anchor="middle" dominant-baseline="central">Training a</text><text class="ts" x="599" y="77" text-anchor="middle" dominant-baseline="central">model</text>
+        <rect class="ag" x="36" y="124" width="12" height="12" rx="2"/><text class="ts" x="54" y="130" dominant-baseline="central">Agents solving problems</text>
+        <rect class="ai" x="226" y="124" width="12" height="12" rx="2"/><text class="ts" x="244" y="130" dominant-baseline="central">Learning from data</text>
+        <rect class="gr" x="396" y="124" width="12" height="12" rx="2"/><text class="ts" x="414" y="130" dominant-baseline="central">Supporting ideas</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <span class="eyebrow">9 · Go deeper</span>
+    <h2>Where to read more</h2>
+    <div class="golink">
+      <a class="nav-card" href="the-curriculum.html"><span class="cluster">Curriculum</span><h3>The Curriculum</h3><p>The seven modules in detail.</p></a>
+      <a class="nav-card" href="games-activities.html"><span class="cluster">Curriculum</span><h3>Games &amp; Activities</h3><p>The activities behind each idea.</p></a>
+      <a class="nav-card" href="partner-pilot.html"><span class="cluster">Partner program</span><h3>Free 5-hour Module 1 pilot</h3><p>Bring Module 1 to your learners.</p></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="brand"><img src="assets/basics4ai-mark.png" alt="" class="mark-icon-footer">Basics4AI</div>
+    <p class="fine">Soumya K. De · PhD Candidate, Dept. of Learning &amp; Instruction, University at Buffalo</p>
+  </div>
+</footer>
+
+</body>
+</html>
