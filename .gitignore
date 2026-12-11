@@ -3,3 +3,6 @@ PROJECT_STATUS.md
 __pycache__/
 *.pyc
 .DS_Store
+
+# visitor counter data (number and secret key live only on the DreamHost server)
+counter-data/
