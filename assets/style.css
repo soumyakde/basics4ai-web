@@ -255,3 +255,33 @@ footer .fine { color: var(--on-navy-soft); }
   .topnav-inner { padding-left: 0.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav-card { transition: none; } }
+
+/* ---------- Slideshow (module progression figures) ---------- */
+.slideshow { margin-top: 1.75rem; }
+.ss-picker { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.ss-picker button { font: inherit; font-size: 0.92rem; font-weight: 700; line-height: 1.2; padding: 0.5rem 1rem; border: 2px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+.ss-picker button:hover { background: var(--tint-saffron); }
+.ss-picker button[aria-current="true"] { background: var(--green-dark); border-color: var(--green-dark); color: var(--on-green); }
+.ss-slide { margin: 0; }
+.ss-slide[hidden] { display: none; }
+.ss-scroll { background: #fff; border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); overflow-x: auto; overscroll-behavior-x: contain; }
+.ss-scroll img { display: block; width: 100%; height: auto; }
+.ss-slide figcaption { margin-top: 0.9rem; font-size: 0.95rem; color: var(--ink-soft); }
+.ss-hint { display: none; margin: 0.6rem 0 0; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
+.ss-slide figcaption strong { color: var(--ink); }
+.ss-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.ss-controls .ss-count { font-weight: 700; font-size: 0.95rem; color: var(--ink); text-align: center; }
+.ss-nav { font: inherit; font-size: 0.95rem; font-weight: 700; padding: 0.6rem 1.25rem; border: 2px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+.ss-nav:hover:not(:disabled) { background: var(--tint-saffron); }
+.ss-nav:disabled { opacity: 0.4; cursor: default; }
+.slideshow:not(.js) .ss-slide + .ss-slide { margin-top: 2rem; }
+.slideshow:not(.js) .ss-controls { display: none; }
+@media (max-width: 900px) {
+  .ss-scroll img { width: 1000px; max-width: none; }
+  .ss-hint { display: block; }
+}
+@media (max-width: 480px) {
+  .ss-picker button { padding: 0.4rem 0.75rem; font-size: 0.85rem; }
+  .ss-controls { flex-wrap: wrap; justify-content: center; }
+  .ss-controls .ss-count { order: -1; flex-basis: 100%; }
+}
